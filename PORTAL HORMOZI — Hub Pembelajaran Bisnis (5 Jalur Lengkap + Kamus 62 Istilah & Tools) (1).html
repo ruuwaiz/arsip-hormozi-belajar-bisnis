@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORTAL HORMOZI — Hub Pembelajaran Bisnis (5 Jalur Lengkap)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#08080A',
+            cardbg: '#111115',
+            surface: '#17171D',
+            ivory: '#F5F2EB',
+            muted: '#A1A1AA',
+            gold: { 300: '#FCD34D', 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706' },
+            crimson: { 400: '#F87171', 500: '#EF4444', 600: '#DC2626' }
+          },
+          fontFamily: {
+            display: ['"Syne"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root { --bg: #08080A; --card: #111115; --text: #F5F2EB; --hairline: rgba(255,255,255,0.08); }
+    * { box-sizing: border-box; }
+    html, body { background-color: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; overflow-x: hidden; margin: 0; }
+    .bg-grid { background-image: linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 56px 56px; }
+    .hairline { border-color: var(--hairline); }
+    .lux-card { position: relative; background-color: var(--card); border: 1px solid var(--hairline); transition: transform 0.2s ease, border-color 0.2s ease; }
+    .lux-card:hover { border-color: rgba(245,158,11,0.45); transform: translateY(-2px); }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    input[type="range"].lux-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; background: rgba(255,255,255,0.12); border-radius: 999px; outline: none; }
+    input[type="range"].lux-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--thumb, #F59E0B); border: 3px solid #08080A; cursor: pointer; }
+    .pill-btn.active { background-color: #F59E0B; color: #08080A; border-color: #F59E0B; font-weight: 700; }
+    .bar-fill { transition: width 0.4s ease; }
+  </style>
+</head>
+<body class="bg-obsidian text-ivory min-h-screen">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 border-b hairline bg-obsidian/90 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button onclick="openView('hub')" class="flex items-center gap-2.5 shrink-0 text-left">
+        <span class="w-2.5 h-2.5 rounded-full bg-gold-500 shadow-[0_0_12px_rgba(245,158,11,0.9)]"></span>
+        <span class="font-display font-bold text-sm sm:text-base tracking-tight">PORTAL <span class="text-gold-500">HORMOZI</span></span>
+      </button>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="back-hub-btn" onclick="openView('hub')" class="hidden px-3 py-1.5 rounded-full border hairline bg-cardbg hover:border-gold-500/50 text-xs font-semibold transition-all">← Hub</button>
+        <button onclick="openView('kamus')" class="px-3 py-1.5 rounded-full border hairline bg-cardbg hover:border-gold-500/50 text-xs font-semibold text-gold-400 transition-all">📖 Kamus</button>
+        <button id="mode-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold-500/45 bg-gold-500/10 text-gold-400 text-[11px] font-bold whitespace-nowrap">
+          <span id="mode-icon">🎈</span>
+          <span id="mode-label">Mode: Santai</span>
+        </button>
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full border hairline bg-cardbg">
+          <div class="w-14 h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div id="nav-prog-bar" class="h-full bg-gold-500 transition-all duration-500" style="width:0%"></div>
+          </div>
+          <span id="nav-prog-text" class="font-mono text-[11px] font-bold text-gold-400">0%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 min-h-[calc(100vh-4rem)]">
+
+    <!-- ==================== VIEW 0: HUB ==================== -->
+    <section id="view-hub" class="view-panel active space-y-6">
+      <div class="bg-grid rounded-3xl border hairline p-6 sm:p-10 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border hairline bg-cardbg text-xs font-mono font-semibold mb-4">
+          <span class="text-gold-400">5 WORKSPACE TERPISAH</span>
+          <span class="w-1 h-1 rounded-full bg-white/30"></span>
+          <span class="text-ivory/80">100% GRATIS UNTUK BELAJAR</span>
+        </div>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight max-w-3xl mx-auto">
+          Mau Belajar <span class="text-gold-500">Bisnis</span> Apa Hari Ini?
+        </h1>
+        <p id="hub-desc" class="mt-3 text-sm sm:text-base text-muted max-w-2xl mx-auto"></p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div onclick="openView('arsip')" class="lux-card rounded-3xl p-6 cursor-pointer flex flex-col justify-between gap-5">
+          <div>
+            <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400">JALUR 01</span>
+            <h2 class="font-display font-bold text-2xl mt-3">Arsip Hormozi</h2>
+            <p class="text-xs text-muted mt-2 leading-relaxed">13 Pelajaran Inti, Kalkulator Volume × Leverage, Hukum Price's Law, dan Inversion Lab.</p>
+          </div>
+          <div class="pt-3 border-t hairline flex justify-between items-center text-xs">
+            <span class="font-mono text-gold-400 font-bold">5 Tools Lengkap</span>
+            <span class="px-3 py-1.5 rounded-full bg-gold-500 text-obsidian font-bold">Buka →</span>
+          </div>
+        </div>
+
+        <div onclick="openView('mesin')" class="lux-card rounded-3xl p-6 cursor-pointer flex flex-col justify-between gap-5">
+          <div>
+            <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-crimson-500/15 border border-crimson-500/40 text-crimson-400">JALUR 02</span>
+            <h2 class="font-display font-bold text-2xl mt-3">Mesin 2027 &amp; Mozi 6</h2>
+            <p class="text-xs text-muted mt-2 leading-relaxed">PRV (Ember Rapat), CAC → ARR → EV, 12 Model Bisnis, Kuis Mini &amp; Checklist Aksi.</p>
+          </div>
+          <div class="pt-3 border-t hairline flex justify-between items-center text-xs">
+            <span class="font-mono text-crimson-400 font-bold">PRV + Mozi 6 + Kuis</span>
+            <span class="px-3 py-1.5 rounded-full bg-crimson-500 text-ivory font-bold">Buka →</span>
+          </div>
+        </div>
+
+        <div onclick="openView('series')" class="lux-card rounded-3xl p-6 cursor-pointer flex flex-col justify-between gap-5">
+          <div>
+            <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400">JALUR 03</span>
+            <h2 class="font-display font-bold text-2xl mt-3">$100M Series</h2>
+            <p class="text-xs text-muted mt-2 leading-relaxed">Bedah Trilogi Offers, Leads, &amp; Money Models lengkap dengan Kalkulator Value Equation.</p>
+          </div>
+          <div class="pt-3 border-t hairline flex justify-between items-center text-xs">
+            <span class="font-mono text-gold-400 font-bold">Trilogi + Kalkulator</span>
+            <span class="px-3 py-1.5 rounded-full bg-gold-500 text-obsidian font-bold">Buka →</span>
+          </div>
+        </div>
+
+        <div onclick="openView('toolkit')" class="lux-card rounded-3xl p-6 cursor-pointer flex flex-col justify-between gap-5">
+          <div>
+            <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400">JALUR 04</span>
+            <h2 class="font-display font-bold text-2xl mt-3">Toolkit Eksekusi</h2>
+            <p class="text-xs text-muted mt-2 leading-relaxed">Generator Offer M-A-G-I-C, Kalkulator Margin &amp; BEP, Unit Economics (LTV:CAC), &amp; Script Sales.</p>
+          </div>
+          <div class="pt-3 border-t hairline flex justify-between items-center text-xs">
+            <span class="font-mono text-gold-400 font-bold">4 Tools Praktis</span>
+            <span class="px-3 py-1.5 rounded-full bg-gold-500 text-obsidian font-bold">Buka →</span>
+          </div>
+        </div>
+
+        <div onclick="openView('realitas')" class="lux-card rounded-3xl p-6 cursor-pointer flex flex-col justify-between gap-5 border-crimson-500/35 lg:col-span-2">
+          <div>
+            <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-crimson-500/15 border border-crimson-500/40 text-crimson-400">JALUR 05 • BARU</span>
+            <h2 class="font-display font-bold text-2xl mt-3">Realitas Bisnis &amp; Bedah Kegagalan</h2>
+            <p class="text-xs text-muted mt-2 leading-relaxed">6 Studi Kasus Pebisnis Gagal (Versi Singkat &amp; Versi Panjang + Solusi Terbaik), 5 Alternatif Garansi Aman selain uang kembali 100%, serta realitas produk fisik, F&amp;B, &amp; jasa harian.</p>
+          </div>
+          <div class="pt-3 border-t hairline flex justify-between items-center text-xs">
+            <span class="font-mono text-crimson-400 font-bold">6 Studi Kasus + 5 Garansi Aman</span>
+            <span class="px-4 py-1.5 rounded-full bg-crimson-500 text-ivory font-bold">Buka Jalur 5 →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shortcut Kamus Mini -->
+      <div onclick="openView('kamus')" class="lux-card rounded-2xl p-5 cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <span class="text-2xl">📖</span>
+          <div>
+            <h3 class="font-display font-bold text-lg text-ivory">Kamus Mini Lengkap (62 Istilah Bisnis)</h3>
+            <p class="text-xs text-muted">Semua istilah asing dari Jalur 1–5 dijelaskan dengan bahasa sehari-hari yang gampang banget dipahami!</p>
+          </div>
+        </div>
+        <span class="px-4 py-2 rounded-full border border-gold-500/40 text-gold-400 font-bold text-xs whitespace-nowrap">Buka Kamus →</span>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: ARSIP HORMOZI ==================== -->
+    <section id="view-arsip" class="view-panel space-y-6">
+      <div class="pb-4 border-b hairline">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-gold-500">Jalur 01</span>
+        <h2 class="font-display font-bold text-3xl mt-1">Arsip Hormozi</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="lux-card rounded-3xl p-6 space-y-4">
+          <h3 class="font-display font-bold text-xl">Volume × Leverage</h3>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span>Volume (Jumlah Percobaan)</span><span id="vl-vol-v" class="font-mono text-gold-400">100</span></div>
+            <input id="vl-vol" type="range" min="10" max="500" step="10" value="100" class="lux-slider" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span>Leverage (Skill / Sistem)</span><span id="vl-lev-v" class="font-mono text-gold-400">2.0x</span></div>
+            <input id="vl-lev" type="range" min="1" max="10" step="0.5" value="2" class="lux-slider" />
+          </div>
+          <div class="rounded-2xl border border-gold-500/35 bg-gold-500/10 p-4 flex justify-between items-center">
+            <span class="text-xs font-semibold">Total Output</span>
+            <span id="vl-out" class="font-display font-extrabold text-3xl text-gold-400">200</span>
+          </div>
+        </div>
+
+        <div class="lux-card rounded-3xl p-6 space-y-4">
+          <h3 class="font-display font-bold text-xl">Hukum Akar Kuadrat (Price's Law)</h3>
+          <p class="text-xs text-muted">Akar kuadrat dari total tim biasanya menghasilkan 50% dari total dampak bernilai tinggi.</p>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span>Total Anggota Tim</span><span id="pl-team-v" class="font-mono text-gold-400">16 Orang</span></div>
+            <input id="pl-team" type="range" min="1" max="400" value="16" class="lux-slider" />
+          </div>
+          <div class="rounded-2xl border border-crimson-500/35 bg-crimson-500/10 p-4 flex justify-between items-center">
+            <span class="text-xs font-semibold">Bintang Tim Inti</span>
+            <span id="pl-out" class="font-display font-extrabold text-3xl text-crimson-400">4 Orang</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="arsip-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div class="pt-4 space-y-3">
+        <h3 class="font-display font-bold text-xl">Inversion Lab (Klik kartu untuk lihat solusi)</h3>
+        <div id="inv-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MESIN 2027 & MOZI 6 ==================== -->
+    <section id="view-mesin" class="view-panel space-y-6">
+      <div class="pb-4 border-b hairline">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-crimson-400">Jalur 02</span>
+        <h2 class="font-display font-bold text-3xl mt-1">Mesin Kekayaan 2027 &amp; The Mozi 6</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="lux-card rounded-3xl p-6 space-y-4">
+          <h3 class="font-display font-bold text-xl">Ember Bocor vs PRV (3 Tahun)</h3>
+          <div class="space-y-3">
+            <div><div class="flex justify-between text-xs mb-1"><span>Pembeli Baru / Bulan</span><span id="prv-new-v" class="font-mono text-gold-400">50</span></div><input id="prv-new" type="range" min="10" max="200" step="10" value="50" class="lux-slider" /></div>
+            <div><div class="flex justify-between text-xs mb-1"><span>Churn (Kabur) / Bulan</span><span id="prv-churn-v" class="font-mono text-crimson-400">5%</span></div><input id="prv-churn" type="range" min="1" max="15" value="5" class="lux-slider" style="--thumb:#EF4444;" /></div>
+          </div>
+          <div id="prv-bars" class="space-y-2.5 pt-2 border-t hairline"></div>
+        </div>
+
+        <div class="lux-card rounded-3xl p-6 space-y-4">
+          <h3 class="font-display font-bold text-xl">Kalkulator CAC → ARR → EV</h3>
+          <div class="space-y-3">
+            <div><div class="flex justify-between text-xs mb-1"><span>CAC (Biaya Cari 1 Pembeli)</span><span id="ev-cac-v" class="font-mono text-crimson-400">$100</span></div><input id="ev-cac" type="range" min="20" max="1000" step="10" value="100" class="lux-slider" style="--thumb:#EF4444;" /></div>
+            <div><div class="flex justify-between text-xs mb-1"><span>ARR / Profit Tahunan</span><span id="ev-arr-v" class="font-mono text-gold-400">$300</span></div><input id="ev-arr" type="range" min="50" max="5000" step="50" value="300" class="lux-slider" /></div>
+          </div>
+          <div class="rounded-2xl border border-gold-500/35 bg-gold-500/10 p-4 flex justify-between items-center">
+            <div><div class="text-[11px] text-muted">Enterprise Value (10x)</div><div id="ev-out" class="font-display font-extrabold text-3xl text-gold-400">$3.000</div></div>
+            <div class="text-right"><div class="text-[11px] text-muted">ROI (EV ÷ CAC)</div><div id="ev-roi" class="font-mono font-bold text-xl">30.0x</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="mozi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div class="pt-4 space-y-3">
+        <h3 class="font-display font-bold text-xl">12 Model Bisnis Minim Hambatan</h3>
+        <div id="models-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
+        <div class="lg:col-span-7 lux-card rounded-3xl p-6 space-y-3">
+          <h3 class="font-display font-bold text-xl">Kuis Mini (5 Pertanyaan)</h3>
+          <div id="quiz-box" class="space-y-3"></div>
+          <div id="quiz-win" class="hidden p-3 rounded-xl border border-gold-500/45 bg-gold-500/15 text-center text-xs font-bold text-gold-400">
+            🎉 Skor 5/5! Kamu Resmi Menguasai Mesin Kekayaan 2027 &amp; The Mozi 6!
+          </div>
+        </div>
+        <div class="lg:col-span-5 lux-card rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-xl">Checklist Aksi</h3>
+            <span id="chk-count" class="font-mono text-xs font-bold text-gold-400">0 / 5</span>
+          </div>
+          <div id="chk-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: $100M SERIES ==================== -->
+    <section id="view-series" class="view-panel space-y-6">
+      <div class="pb-4 border-b hairline">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-gold-500">Jalur 03</span>
+        <h2 class="font-display font-bold text-3xl mt-1">Arsitektur $100M Series</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="lux-card rounded-2xl p-5 space-y-2">
+          <div class="font-mono text-xs font-bold text-gold-400">BUKU 01</div>
+          <h3 class="font-display font-bold text-xl">$100M Offers</h3>
+          <p class="text-xs text-muted leading-relaxed">Buat penawaran yang nilainya terasa jauh lebih besar dari harganya melalui Value Equation, bonus stack, dan pembalik risiko yang tepat.</p>
+        </div>
+        <div class="lux-card rounded-2xl p-5 space-y-2">
+          <div class="font-mono text-xs font-bold text-gold-400">BUKU 02</div>
+          <h3 class="font-display font-bold text-xl">$100M Leads</h3>
+          <p class="text-xs text-muted leading-relaxed">Gunakan Core Four: Warm Outreach, Konten Gratis, Cold Outreach, dan Paid Ads dengan disiplin Rule of 100.</p>
+        </div>
+        <div class="lux-card rounded-2xl p-5 space-y-2">
+          <div class="font-mono text-xs font-bold text-gold-400">BUKU 03</div>
+          <h3 class="font-display font-bold text-xl">$100M Money Models</h3>
+          <p class="text-xs text-muted leading-relaxed">Atur urutan Attraction, Upsell, Downsell, dan Continuity agar kas masuk cepat dan bisnis tidak kehabisan napas.</p>
+        </div>
+      </div>
+
+      <div class="lux-card rounded-3xl p-6 space-y-4">
+        <h3 class="font-display font-bold text-xl">Kalkulator Value Equation</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div><div class="flex justify-between text-xs mb-1"><span>Dream Outcome</span><span id="ve-d-v" class="font-mono text-gold-400">8</span></div><input id="ve-d" type="range" min="1" max="10" value="8" class="lux-slider" /></div>
+          <div><div class="flex justify-between text-xs mb-1"><span>Keyakinan Berhasil</span><span id="ve-p-v" class="font-mono text-gold-400">7</span></div><input id="ve-p" type="range" min="1" max="10" value="7" class="lux-slider" /></div>
+          <div><div class="flex justify-between text-xs mb-1"><span>Jeda Waktu (Time Delay)</span><span id="ve-t-v" class="font-mono text-crimson-400">3</span></div><input id="ve-t" type="range" min="1" max="10" value="3" class="lux-slider" style="--thumb:#EF4444;" /></div>
+          <div><div class="flex justify-between text-xs mb-1"><span>Usaha &amp; Pengorbanan</span><span id="ve-e-v" class="font-mono text-crimson-400">3</span></div><input id="ve-e" type="range" min="1" max="10" value="3" class="lux-slider" style="--thumb:#EF4444;" /></div>
+        </div>
+        <div class="rounded-2xl border border-gold-500/35 bg-gold-500/10 p-4 flex justify-between items-center">
+          <span class="text-xs font-semibold">Skor Nilai Penawaran (D × P ÷ (T × E))</span>
+          <span id="ve-score" class="font-display font-extrabold text-3xl text-gold-400">6.22</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: TOOLKIT EKSEKUSI ==================== -->
+    <section id="view-toolkit" class="view-panel space-y-6">
+      <div class="pb-4 border-b hairline">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-gold-500">Jalur 04</span>
+        <h2 class="font-display font-bold text-3xl mt-1">Toolkit Eksekusi Pebisnis</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 1. Generator Penawaran -->
+        <div class="lux-card rounded-3xl p-6 space-y-3">
+          <h3 class="font-display font-bold text-xl">1. Generator Penawaran M-A-G-I-C</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <label>Siapa Pembelinya?<input id="mg-who" type="text" value="Pemilik UMKM Kuliner" class="mt-1 w-full rounded-xl border hairline bg-obsidian px-3 py-2 text-ivory" /></label>
+            <label>Hasil Impian?<input id="mg-res" type="text" value="omzet naik 2x lipat" class="mt-1 w-full rounded-xl border hairline bg-obsidian px-3 py-2 text-ivory" /></label>
+            <label>Berapa Lama?<input id="mg-time" type="text" value="60 hari" class="mt-1 w-full rounded-xl border hairline bg-obsidian px-3 py-2 text-ivory" /></label>
+            <label>Pembalik Risiko Aman?<input id="mg-gar" type="text" value="revisi & pendampingan penuh" class="mt-1 w-full rounded-xl border hairline bg-obsidian px-3 py-2 text-ivory" /></label>
+          </div>
+          <button onclick="buildOffer()" class="w-full py-2.5 rounded-xl bg-gold-500 text-obsidian font-bold text-xs">Buat Kalimat Penawaran</button>
+          <div id="mg-out" class="p-3 rounded-xl border hairline bg-obsidian/80 text-xs text-ivory/90 leading-relaxed"></div>
+        </div>
+
+        <!-- 2. Kalkulator Margin & BEP -->
+        <div class="lux-card rounded-3xl p-6 space-y-3">
+          <h3 class="font-display font-bold text-xl">2. Kalkulator Margin &amp; BEP</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <label>Harga Jual (Rp)<input id="bep-price" type="number" value="100000" class="mt-1 w-full rounded-xl border hairline bg-obsidian px-3 py-2 text-ivory" /></label>
+            <label>Modal / Pcs (Rp)<input id="bep-cost" type="number" value="55000" class="mt-1 w-full rounded-xl border hairline bg-obsidian px-3 py-2 text-ivory" /></label>
+            <label>Biaya Tetap/Bln<input id="bep-fixed" type="number" value="4500000" class="mt-1 w-full rounded-xl border hairline bg-obsidian px-3 py-2 text-ivory" /></label>
+          </div>
+          <div class="rounded-2xl border border-gold-500/35 bg-gold-500/10 p-4 flex justify-between items-center text-xs">
+            <div><div class="text-muted">Untung Bersih / Pcs</div><div id="bep-profit" class="font-display font-bold text-xl text-gold-400">Rp 45.000</div></div>
+            <div class="text-right"><div class="text-muted">Target BEP (Balik Modal)</div><div id="bep-unit" class="font-display font-bold text-xl text-ivory">100 pcs/bln</div></div>
+          </div>
+        </div>
+
+        <!-- 3. Unit Economics (LTV : CAC) -->
+        <div class="lux-card rounded-3xl p-6 space-y-3">
+          <h3 class="font-display font-bold text-xl">3. Dashboard Unit Economics (LTV : CAC)</h3>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <label>Biaya Iklan / Pembeli (CAC Rp)<input id="ue-cac" type="number" value="100000" class="mt-1 w-full rounded-xl border hairline bg-obsidian px-3 py-2 text-ivory" /></label>
+            <label>Untung per Pembeli (LTV Rp)<input id="ue-ltv" type="number" value="350000" class="mt-1 w-full rounded-xl border hairline bg-obsidian px-3 py-2 text-ivory" /></label>
+          </div>
+          <div class="rounded-2xl border border-gold-500/35 bg-gold-500/10 p-4 flex justify-between items-center text-xs">
+            <div><div class="text-muted">Rasio LTV : CAC</div><div id="ue-ratio" class="font-display font-bold text-2xl text-gold-400">3.5 : 1</div></div>
+            <div id="ue-badge" class="font-bold text-gold-400">SEHAT (Siap Scale)</div>
+          </div>
+        </div>
+
+        <!-- 4. Script Generator -->
+        <div class="lux-card rounded-3xl p-6 space-y-3">
+          <h3 class="font-display font-bold text-xl">4. Script Generator Sales &amp; Follow-Up</h3>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setScript('warm', this)" class="scr-btn pill-btn active px-3 py-1 rounded-full border hairline text-[11px]">Warm Outreach</button>
+            <button onclick="setScript('objection', this)" class="scr-btn pill-btn px-3 py-1 rounded-full border hairline text-[11px]">"Kemahalan"</button>
+            <button onclick="setScript('followup', this)" class="scr-btn pill-btn px-3 py-1 rounded-full border hairline text-[11px]">Follow-Up</button>
+            <button onclick="setScript('upsell', this)" class="scr-btn pill-btn px-3 py-1 rounded-full border hairline text-[11px]">Upsell</button>
+          </div>
+          <textarea id="script-out" rows="3" readonly class="w-full rounded-xl border hairline bg-obsidian p-3 text-xs text-ivory/90 focus:outline-none"></textarea>
+          <button onclick="copyText('script-out')" class="px-4 py-2 rounded-xl border border-gold-500/40 text-gold-400 font-bold text-xs hover:bg-gold-500/10">Salin Script</button>
+        </div>
+
+        <!-- 5. Ringkasan & Ekspor Rencana Bisnis -->
+        <div class="lux-card rounded-3xl p-6 space-y-3 lg:col-span-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display font-bold text-xl">5. Ringkasan &amp; Ekspor Rencana Bisnis</h3>
+              <p class="text-xs text-muted">Kumpulkan hasil racikan Offer, BEP, dan Unit Economics kamu ke dalam satu teks siap salin atau cetak PDF.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="buildSummary()" class="px-4 py-2 rounded-xl bg-gold-500 text-obsidian font-bold text-xs">Perbarui Ringkasan</button>
+              <button onclick="copyText('biz-summary')" class="px-4 py-2 rounded-xl border border-gold-500/40 text-gold-400 font-bold text-xs hover:bg-gold-500/10">Salin Semua</button>
+              <button onclick="window.print()" class="px-4 py-2 rounded-xl border hairline bg-surface text-ivory font-bold text-xs hover:border-gold-500/50">Cetak PDF</button>
+            </div>
+          </div>
+          <textarea id="biz-summary" rows="5" readonly class="w-full rounded-xl border hairline bg-obsidian p-3 font-mono text-xs text-ivory/90 focus:outline-none"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: REALITAS BISNIS & BEDAH KEGAGALAN ==================== -->
+    <section id="view-realitas" class="view-panel space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b hairline">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-crimson-400">Jalur 05 • Belajar Dari Kegagalan Nyata</span>
+          <h2 class="font-display font-bold text-3xl mt-1">Realitas Bisnis &amp; Bedah Kegagalan</h2>
+          <p class="text-xs text-muted mt-1">Setiap kisah punya <strong>Versi Singkat</strong> (pesan inti cepat) dan <strong>Versi Panjang</strong> (cerita lengkap + akar masalah).</p>
+        </div>
+        <div class="inline-flex rounded-full border hairline bg-cardbg p-1 shrink-0">
+          <button id="case-short-btn" onclick="setCaseMode('short')" class="px-4 py-1.5 rounded-full bg-gold-500 text-obsidian font-bold text-xs transition-all">⚡ Versi Singkat</button>
+          <button id="case-long-btn" onclick="setCaseMode('long')" class="px-4 py-1.5 rounded-full text-muted hover:text-ivory font-semibold text-xs transition-all">📖 Versi Panjang</button>
+        </div>
+      </div>
+
+      <div id="cases-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+
+      <div class="lux-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <div>
+          <span class="font-mono text-xs font-bold text-gold-400 uppercase">Alternatif Garansi Aman</span>
+          <h3 class="font-display font-bold text-2xl mt-1">Kenapa Tidak Semua Bisnis Cocok “Uang Kembali 100%”?</h3>
+          <p class="text-xs text-muted mt-1">Pada produk fisik, F&amp;B, atau bisnis bermodal mepet, mengobral garansi refund penuh bisa menghabiskan arus kas. Gunakan 5 alternatif yang lebih aman:</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div class="rounded-2xl border hairline bg-obsidian/70 p-4 space-y-1"><div class="font-mono text-[10px] text-gold-400">01 • Produk Fisik</div><div class="font-bold text-ivory">Tukar Barang Baru</div><p class="text-muted">Langsung ganti unit baru jika cacat/rusak di jalan.</p></div>
+          <div class="rounded-2xl border hairline bg-obsidian/70 p-4 space-y-1"><div class="font-mono text-[10px] text-gold-400">02 • F&amp;B &amp; Skincare</div><div class="font-bold text-ivory">Sampel Kecil</div><p class="text-muted">Porsi kecil murah sebelum beli paket besar.</p></div>
+          <div class="rounded-2xl border hairline bg-obsidian/70 p-4 space-y-1"><div class="font-mono text-[10px] text-gold-400">03 • Jasa &amp; Kreatif</div><div class="font-bold text-ivory">Garansi Revisi</div><p class="text-muted">Batas revisi jelas (2–3×) atau servis ulang gratis.</p></div>
+          <div class="rounded-2xl border hairline bg-obsidian/70 p-4 space-y-1"><div class="font-mono text-[10px] text-gold-400">04 • Proyek Besar</div><div class="font-bold text-ivory">Bayar Bertahap</div><p class="text-muted">DP 50%, sisa dibayar setelah hasil awal disetujui.</p></div>
+          <div class="rounded-2xl border hairline bg-obsidian/70 p-4 space-y-1"><div class="font-mono text-[10px] text-gold-400">05 • Retensi Pintar</div><div class="font-bold text-ivory">Voucher / Tukar Varian</div><p class="text-muted">Tukar varian senilai harga agar uang tetap berputar.</p></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="lux-card rounded-3xl p-6 space-y-2"><div class="text-2xl">📦</div><h4 class="font-display font-bold text-lg">Produk Fisik</h4><p class="text-xs text-muted leading-relaxed">Waspadai stok mati. Lebih baik uji permintaan skala kecil (*pre-order*) sebelum produksi massal dan pisahkan uang modal dari uang pribadi.</p></div>
+        <div class="lux-card rounded-3xl p-6 space-y-2"><div class="text-2xl">🍜</div><h4 class="font-display font-bold text-lg">F&amp;B / Kuliner</h4><p class="text-xs text-muted leading-relaxed">Jaga HPP bahan baku, tekan *food waste*, dan jangan terburu-buru sewa ruko mahal sebelum produk terbukti disukai pembeli sekitar.</p></div>
+        <div class="lux-card rounded-3xl p-6 space-y-2"><div class="text-2xl">🛠️</div><h4 class="font-display font-bold text-lg">Jasa Harian</h4><p class="text-xs text-muted leading-relaxed">Waktu adalah batasan utamamu. Hindari banting harga, tulis batas lingkup kerja sejak awal, dan paketkan layanan agar penghasilan stabil.</p></div>
+      </div>
+    </section>
+    <!-- ==================== VIEW 6: KAMUS MINI (62 ISTILAH) ==================== -->
+    <section id="view-kamus" class="view-panel space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b hairline">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-gold-500">Anti-Bingung • Bahasa Super Santai</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl mt-1">Kamus Mini (62 Istilah Bisnis)</h2>
+        </div>
+        <input id="kamus-search" type="text" placeholder="Cari istilah (mis: Churn, EV, SOP)..."
+          class="w-full lg:w-80 rounded-full border hairline bg-cardbg px-5 py-2.5 text-sm text-ivory placeholder:text-muted/70 focus:outline-none focus:border-gold-500" />
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button data-cat="Semua" class="cat-pill pill-btn active px-4 py-1.5 rounded-full border hairline text-xs">Semua (62)</button>
+        <button data-cat="Uang & Valuasi" class="cat-pill pill-btn px-4 py-1.5 rounded-full border hairline text-xs text-muted hover:text-ivory">Uang &amp; Valuasi</button>
+        <button data-cat="Pertumbuhan" class="cat-pill pill-btn px-4 py-1.5 rounded-full border hairline text-xs text-muted hover:text-ivory">Pertumbuhan</button>
+        <button data-cat="Penawaran & Leads" class="cat-pill pill-btn px-4 py-1.5 rounded-full border hairline text-xs text-muted hover:text-ivory">Penawaran &amp; Leads</button>
+        <button data-cat="Mental & Strategi" class="cat-pill pill-btn px-4 py-1.5 rounded-full border hairline text-xs text-muted hover:text-ivory">Mental &amp; Strategi</button>
+        <button data-cat="Tim & Budaya" class="cat-pill pill-btn px-4 py-1.5 rounded-full border hairline text-xs text-muted hover:text-ivory">Tim &amp; Budaya</button>
+      </div>
+
+      <div id="kamus-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t hairline py-6 px-4 text-center text-xs text-muted mt-10">
+    <strong class="text-ivory font-display">PORTAL HORMOZI</strong> • 5 Jalur Pembelajaran Lengkap + Kamus 52 Istilah + Toolkit Eksekusi • Gratis untuk semua orang.
+  </footer>
+
+  <script>
+    let mode = 'kid';
+    let caseMode = 'short';
+
+    function openView(name) {
+      document.querySelectorAll('.view-panel').forEach(v => v.classList.remove('active'));
+      const el = document.getElementById('view-' + name);
+      if (el) el.classList.add('active');
+      document.getElementById('back-hub-btn').classList.toggle('hidden', name === 'hub');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('mode-toggle').addEventListener('click', () => {
+      mode = mode === 'kid' ? 'exec' : 'kid';
+      document.getElementById('mode-icon').textContent = mode === 'kid' ? '🎈' : '⚡';
+      document.getElementById('mode-label').textContent = mode === 'kid' ? 'Mode: Santai' : 'Mode: Ringkas';
+      updateTexts();
+    });
+
+    function updateTexts() {
+      document.getElementById('hub-desc').textContent = mode === 'kid'
+        ? 'Pilih satu jalur di bawah supaya layarmu bersih dan nggak capek scroll! Semua materi memakai bahasa sehari-hari yang gampang dipahami.'
+        : 'Pilih satu workspace terpisah di bawah ini. Seluruh materi, kalkulator, studi kasus, dan kamus berjalan langsung di browsermu.';
+      renderArsip();
+    }
+
+    const arsipLessons = [
+      ['1. Realita Sosial Saat Naik Kelas', 'Orang suka menyemangatimu saat masih kecil, tapi bisa iri saat mulai sukses. Jangan bergantung pada pujian.', 'Jangan jadikan validasi sosial sebagai bahan bakar utama saat bertumbuh.'],
+      ['2. Ilusi Sukses Semalam', 'Publik cuma lihat pialanya, bukan latihan bertahun-tahun di balik layar.', 'Kegagalan awal adalah proses normal sebelum hasil terlihat.'],
+      ['3. Fokus Sempit (2–3 Hal Inti)', 'Lebih baik juara di 1 permainan daripada biasa saja di 10 permainan.', 'Konsentrasikan energi pada 2–3 kompetensi paling bernilai.'],
+      ['4. Pangkas Jeda Eksekusi', 'Jangan kebanyakan siap-siap sampai keburu capek. Langsung mulai aja!', 'Minimalkan waktu antara berpikir dan memulai eksekusi bernilai tinggi.'],
+      ['5. Output = Volume × Leverage', 'Rajin saja lambat; gabungkan repetisi dengan alat, sistem, dan skill.', 'Skalabilitas membutuhkan volume tinggi × leverage.'],
+      ['6. Open to Goal', 'Kerja itu selesai saat targetnya tercapai, bukan pas jam dinding berbunyi.', 'Ukur produktivitas dari pencapaian keluaran (output), bukan durasi kerja.'],
+      ['7. Lag Time (Jeda Hasil)', 'Menanam pohon mangga nggak langsung berbuah besok pagi. Ada jeda waktu.', 'Semakin besar target, semakin panjang jeda antara usaha dan hasil nyata.'],
+      ['8. Rasa Sakit Itu Normal', 'Lagi naik kelas itu capek, diam di tempat juga nggak enak. Wajar saja.', 'Evaluasi strategi berbasis metrik objektif, bukan emosi harian.'],
+      ['9. Latihan Hapus Gugup', 'Rasa gugup tanda kurang latihan. Kalau sudah 100 kali, jadi biasa saja.', 'Keyakinan diri lahir dari bukti repetisi yang menumpuk (volume).'],
+      ['10. Konsistensi & Infinite Game', 'Paling sering bikin kalah bukan kurang pintar, tapi berhenti terlalu cepat.', 'Tujuan utama bisnis jangka panjang adalah tetap bertahan bermain.'],
+      ['11. Menang di Skala Kecil', 'Kalau PR terasa berat sekali, kerjakan saja 1 soal dulu hari ini.', 'Saat menghadapi masalah besar, fokus pada progres harian yang terukur.'],
+      ['12. Inversion (Berpikir Terbalik)', 'Tanya dulu: "Apa yang pasti bikin aku kalah?" lalu hindari itu.', 'Singkirkan titik kehancuran potensial sebelum ekspansi.'],
+      ['13. Asymmetric Upside', 'Dari 10 percobaan, 9 gagal kecil tapi 1 yang berhasil besar langsung menutup semuanya.', 'Ambil taruhan dengan risiko turun terukur dan potensi hasil naik besar.']
+    ];
+    function renderArsip() {
+      document.getElementById('arsip-grid').innerHTML = arsipLessons.map(([t, k, e]) => `
+        <div class="lux-card rounded-2xl p-5 space-y-2">
+          <h3 class="font-display font-bold text-base text-gold-400">${t}</h3>
+          <p class="text-xs text-ivory/85 leading-relaxed">${mode === 'kid' ? k : e}</p>
+        </div>
+      `).join('');
+    }
+
+    // Inversion Lab
+    const invData = [
+      ['Berhenti iklan saat sedang ramai', 'Justru gandakan kanal yang sudah terbukti menghasilkan laba.'],
+      ['Mengubah 4 aturan sekaligus', 'Ubah 1 hal saja dalam satu waktu agar tidak kena biaya adaptasi 20%.'],
+      ['Membayar orang tanpa mengukur hasil', 'Gunakan KPI & checklist sederhana (SOP 3D) sebelum delegasi.'],
+      ['Fokus cari pembeli baru, abaikan yang lama', 'Tutup ember bocor dulu (target retensi ≥90% per tahun).'],
+      ['Meniru strategi yang waktunya sudah lewat', 'Gunakan First Principles dan tes di pasar sekarang.'],
+      ['Mencampur semua urusan di 1 kepala', 'Pecah peran menjadi tim fokus (eksekutor, negosiator, kreatif).'],
+    ];
+    document.getElementById('inv-grid').innerHTML = invData.map(([bad, good]) => `
+      <div class="lux-card rounded-2xl p-5 cursor-pointer space-y-2" onclick="this.querySelector('.sol').classList.toggle('hidden')">
+        <span class="font-mono text-[10px] font-bold text-crimson-400 uppercase">✕ Cara Gagal (Klik untuk solusi)</span>
+        <p class="font-display font-bold text-sm text-ivory">${bad}</p>
+        <p class="sol hidden pt-2 border-t hairline text-xs text-gold-400">✓ Solusi: ${good}</p>
+      </div>
+    `).join('');
+
+    const moziData = [
+      ['M1 • MORE', 'Gandakan kanal yang sudah terbukti laku sebelum mengubah sistem.'],
+      ['M2 • METRICS', 'Catat 3 angka sederhana (Leads, Closing, Uang Masuk) tiap minggu.'],
+      ['M3 • MARKET', 'Buka jalur distribusi baru sebelum menyalahkan pasar yang ramai.'],
+      ['M4 • MODEL', 'Jangan latah ganti bisnis tiap bosan (ingat Mr. Panda 48 tahun!).'],
+      ['M5 • MONEY', 'Cek 4 lubang uang: CAC mahal, closing rendah, tanpa upsell, piutang.'],
+      ['M6 • MANPOWER', 'Perbaiki margin/untung dulu agar sanggup membayar tim terbaik.']
+    ];
+    document.getElementById('mozi-grid').innerHTML = moziData.map(([c, d]) => `
+      <div class="lux-card rounded-2xl p-5 space-y-1.5">
+        <span class="font-mono text-xs font-bold text-gold-400">${c}</span>
+        <p class="text-xs text-ivory/90 leading-relaxed">${d}</p>
+      </div>
+    `).join('');
+
+    const models12 = [
+      ['Access','🔑','Jual tiket masuk ke tempat/ruang digital eksklusif.'],
+      ['Risk (Asuransi)','🛡️','Patungan uang kecil biar aman saat ada risiko.'],
+      ['Status (CrossFit)','🏆','Lisensi merek keren tanpa beban cabang fisik.'],
+      ['Media','🎙️','Bikin tontonan seru lalu dapat uang dari sponsor.'],
+      ['Physical Products','📦','Jual barang nyata dengan daya ungkit merek.'],
+      ['Data (Bloomberg)','📊','Jual data penting untuk ambil keputusan tepat.'],
+      ['Information (Zillow)','🗺️','Kumpulkan info pasar di 1 tempat mudah dicari.'],
+      ['Software (SaaS)','💻','Bikin 1 aplikasi, jual ke jutaan orang.'],
+      ['Marketplaces','🛒','Bikin pasar tempat penjual & pembeli ketemu.'],
+      ['Money (Payments)','💳','Ambil biaya kecil dari setiap transaksi.'],
+      ['Storage (Dropbox)','☁️','Sewakan ruang simpan data atau gudang.'],
+      ['Patents / IP','📜','Aset resep/karakter resmi yang dilindungi hukum.'],
+    ];
+    document.getElementById('models-grid').innerHTML = models12.map(([n, i, d]) => `
+      <div class="lux-card rounded-2xl p-4 space-y-1.5">
+        <div class="text-2xl">${i}</div>
+        <div class="font-display font-bold text-sm text-ivory">${n}</div>
+        <p class="text-xs text-muted">${d}</p>
+      </div>
+    `).join('');
+
+    // Studi Kasus Gagal (Versi Singkat & Versi Panjang)
+    const failedCases = [
+      {
+        name: 'Quibi', loss: 'Rugi $1,75 Miliar',
+        short: 'Membakar modal raksasa sebelum memastikan apakah penonton benar-benar mau bayar untuk video pendek vertikal di HP.',
+        long: 'Quibi diluncurkan dengan dana $1,75 miliar oleh eksekutif top Hollywood. Mereka membayar mahal untuk konten eksklusif berdurasi di bawah 10 menit khusus HP. Masalahnya: saat pandemi orang di rumah menonton layar TV, sementara mereka melarang fitur *screenshot* dan berbagi klip ke media sosial sehingga tidak ada efek viral. Dalam 6 bulan, Quibi resmi tutup.',
+        solution: 'Selalu uji ide dengan biaya sekecil mungkin (MVP) di pasar nyata. Jangan mengunci fitur berbagi jika pertumbuhanmu butuh promosi dari mulut ke mulut.'
+      },
+      {
+        name: 'Blockbuster', loss: 'Bangkrut 2010',
+        short: 'Terlalu nyaman dengan denda keterlambatan hingga menolak membeli Netflix seharga $50 juta.',
+        long: 'Di puncak kejayaannya, Blockbuster punya ribuan toko penyewaan DVD dan meraup ratusan juta dolar dari denda telat pengembalian. Ketika Netflix menawarkan kerja sama seharga $50 juta, manajemen menolaknya karena menganggap *streaming* dan langganan tanpa denda akan merusak pendapatan lama mereka.',
+        solution: 'Jangan takut merusak model lamamu sendiri (*self-cannibalization*) jika perilaku pelanggan sudah jelas berpindah ke cara yang lebih nyaman.'
+      },
+      {
+        name: 'WeWork', loss: 'Valuasi Jatuh 90%+',
+        short: 'Menyewa gedung jangka panjang dengan uang tetap, tapi menyewakannya kembali secara bulanan tanpa kontrol biaya.',
+        long: 'WeWork tumbuh super cepat dengan kemasan "perusahaan teknologi", padahal model bisnis aslinya adalah sewa properti. Mereka mengikat kontrak sewa gedung bertahun-tahun namun pelanggan bebas berhenti setiap bulan. Ditambah gaya hidup pendiri yang boros, arus kas jebol saat rencana IPO dibuka ke publik.',
+        solution: 'Selaraskan durasi kewajiban biaya dengan pendapatanmu. Utamakan arus kas dan laba bersih nyata di atas sekadar pertumbuhan yang kelihatan mewah.'
+      },
+      {
+        name: 'Toys "R" Us', loss: 'Tutup 2018',
+        short: 'Terlilit utang akuisisi besar sehingga tidak punya sisa kas untuk memperbaiki pengalaman toko dan bersaing online.',
+        long: 'Setelah dibeli dengan skema *leveraged buyout*, Toys "R" Us harus membayar bunga utang ratusan juta dolar tiap tahun. Akibatnya mereka tidak bisa berinvestasi di *e-commerce* dan pembaruan toko fisik, sementara Amazon dan Walmart terus mengambil alih pasar mainan.',
+        solution: 'Jaga utang tetap sehat agar arus kas bebas (*free cash flow*) bisa dipakai untuk berinovasi dan merawat kualitas layanan.'
+      },
+      {
+        name: 'Nokia (Ponsel)', loss: 'Kehilangan Pasar',
+        short: 'Terlalu percaya diri pada keunggulan hardware dan lambat mengakui pentingnya ekosistem aplikasi *touchscreen*.',
+        long: 'Nokia pernah menguasai lebih dari 40% pasar ponsel dunia. Ketika iPhone dan Android muncul, budaya internal Nokia yang penuh ego dan birokrasi lambat membuat manajemen mengabaikan laporan insinyur bahwa sistem operasi lama mereka sudah tidak sanggup bersaing.',
+        solution: 'Bangun budaya yang mau mendengar berita buruk lebih cepat. Fokus pada perubahan kebutuhan pengguna, bukan sekadar membanggakan kejayaan masa lalu.'
+      },
+      {
+        name: 'Juicero', loss: 'Rugi $120 Juta',
+        short: 'Membuat mesin pemeras jus seharga $400 padahal bungkus jusnya bisa diperas langsung dengan tangan.',
+        long: 'Juicero mendapatkan pendanaan $120 juta untuk membuat mesin jus pintar terkoneksi Wi-Fi. Setelah diluncurkan, jurnalis membuktikan bahwa kantong buahnya bisa diperas dengan tangan bahkan lebih cepat daripada mesinnya. Kepercayaan publik hancur seketika dan perusahaan tutup dalam beberapa bulan.',
+        solution: 'Pastikan produkmu menyelesaikan masalah nyata secara masuk akal. Jangan menciptakan kerumitan mahal hanya demi terlihat "canggih".'
+      }
+    ];
+
+    function setCaseMode(m) {
+      caseMode = m;
+      document.getElementById('case-short-btn').className = m === 'short' ? 'px-4 py-1.5 rounded-full bg-gold-500 text-obsidian font-bold text-xs transition-all' : 'px-4 py-1.5 rounded-full text-muted hover:text-ivory font-semibold text-xs transition-all';
+      document.getElementById('case-long-btn').className = m === 'long' ? 'px-4 py-1.5 rounded-full bg-gold-500 text-obsidian font-bold text-xs transition-all' : 'px-4 py-1.5 rounded-full text-muted hover:text-ivory font-semibold text-xs transition-all';
+      renderCases();
+    }
+
+    function renderCases() {
+      document.getElementById('cases-grid').innerHTML = failedCases.map(c => `
+        <div class="lux-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-xl text-ivory">${c.name}</h3>
+              <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full bg-crimson-500/15 border border-crimson-500/35 text-crimson-400">${c.loss}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-ivory/85 leading-relaxed">${caseMode === 'short' ? c.short : c.long}</p>
+          </div>
+          <div class="rounded-2xl border border-gold-500/30 bg-gold-500/[0.07] p-3.5 text-xs">
+            <span class="font-mono font-bold text-gold-400 uppercase text-[10px] block mb-1">✓ Solusi Terbaik:</span>
+            <span class="text-ivory/90">${c.solution}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Checklist Aksi & Kuis Mini
+    const chkItems = [
+      'Cek tingkat retensi tahunanku (target ≥90%).',
+      'Hitung CAC dan ARR sederhanaku minggu ini.',
+      'Catat 3 metrik arah (Leads, Closing, Uang Masuk).',
+      'Tahan diri dari mengubah >1 sistem bersamaan.',
+      'Pilih 1 hambatan utama dari Mozi 6 untuk diperbaiki.'
+    ];
+    const chkSet = new Set();
+    function renderChk() {
+      document.getElementById('chk-count').textContent = `${chkSet.size} / ${chkItems.length}`;
+      const pct = Math.round((chkSet.size / chkItems.length) * 100);
+      document.getElementById('nav-prog-bar').style.width = `${pct}%`;
+      document.getElementById('nav-prog-text').textContent = `${pct}%`;
+      document.getElementById('chk-list').innerHTML = chkItems.map((t, i) => `
+        <label class="flex items-start gap-3 p-3 rounded-xl border hairline bg-obsidian/60 cursor-pointer text-xs">
+          <input type="checkbox" ${chkSet.has(i) ? 'checked' : ''} onchange="toggleChk(${i}, this.checked)" class="mt-0.5 accent-amber-500" />
+          <span class="${chkSet.has(i) ? 'line-through text-muted' : 'text-ivory/90'}">${t}</span>
+        </label>
+      `).join('');
+    }
+    function toggleChk(i, v) { if (v) chkSet.add(i); else chkSet.delete(i); renderChk(); }
+
+    const quizItems = [
+      { q: '1. Churn 5%/bulan berarti berapa persen pelanggan hilang setahun?', opts: ['Cuma 5%', 'Sekitar 50%', '10%'], ans: 1 },
+      { q: '2. Berapa biaya penyesuaian tetap (Cost of Change) tiap ganti sistem?', opts: ['2%', '20%', '85%'], ans: 1 },
+      { q: '3. Berapa lama Mr. Panda jualan ayam di 1 model bisnis?', opts: ['48 tahun', '5 tahun', '10 tahun'], ans: 0 },
+      { q: '4. Apa yang mengubah "kaya biasa" jadi "mega kaya"?', opts: ['Banting harga', 'CAC → ARR → EV', 'Ganti ide tiap bulan'], ans: 1 },
+      { q: '5. Berapa persen pemilik bisnis salah menebak masalah utama?', opts: ['10%', '66%', '25%'], ans: 1 },
+    ];
+    const quizAns = {};
+    function renderQuiz() {
+      document.getElementById('quiz-box').innerHTML = quizItems.map((it, qi) => `
+        <div class="rounded-2xl border hairline bg-obsidian/60 p-3.5">
+          <div class="font-display font-bold text-xs text-ivory mb-2">${it.q}</div>
+          <div class="flex flex-wrap gap-2">
+            ${it.opts.map((o, oi) => {
+              const sel = quizAns[qi] === oi;
+              const ok = it.ans === oi;
+              const cls = sel ? (ok ? 'border-gold-500 bg-gold-500/20 text-gold-300' : 'border-crimson-500 bg-crimson-500/20 text-crimson-300') : 'hairline bg-surface text-ivory/90';
+              return `<button onclick="ansQuiz(${qi},${oi})" class="px-3 py-1 rounded-xl border ${cls} text-xs">${o}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+    function ansQuiz(qi, oi) {
+      quizAns[qi] = oi;
+      renderQuiz();
+      if (quizItems.every((it, idx) => quizAns[idx] === it.ans)) {
+        document.getElementById('quiz-win').classList.remove('hidden');
+      }
+    }
+
+    // Calculators
+    function calcVL() {
+      const v = +document.getElementById('vl-vol').value, l = +document.getElementById('vl-lev').value;
+      document.getElementById('vl-vol-v').textContent = v;
+      document.getElementById('vl-lev-v').textContent = l.toFixed(1) + 'x';
+      document.getElementById('vl-out').textContent = Math.round(v * l).toLocaleString('id-ID');
+    }
+    ['vl-vol', 'vl-lev'].forEach(id => document.getElementById(id).addEventListener('input', calcVL));
+
+    document.getElementById('pl-team').addEventListener('input', e => {
+      const n = +e.target.value;
+      document.getElementById('pl-team-v').textContent = n + ' Orang';
+      document.getElementById('pl-out').textContent = Math.max(1, Math.round(Math.sqrt(n))) + ' Orang';
+    });
+
+    function calcPRV() {
+      const added = +document.getElementById('prv-new').value;
+      const churn = +document.getElementById('prv-churn').value / 100;
+      document.getElementById('prv-new-v').textContent = added;
+      document.getElementById('prv-churn-v').textContent = Math.round(churn * 100) + '%';
+      let a = 0, b = 0;
+      const rows = [1, 2, 3].map(y => {
+        for (let m = 0; m < 12; m++) { a = a * (1 - churn) + added; b = b * 0.991 + added; }
+        return { y, a: Math.round(a), b: Math.round(b) };
+      });
+      const max = Math.max(rows[2].b, rows[2].a, 1);
+      document.getElementById('prv-bars').innerHTML = rows.map(r => `
+        <div class="space-y-1">
+          <div class="flex justify-between font-mono text-[11px]"><span>Tahun ${r.y}</span><span><span class="text-crimson-400">Bocor: ${r.a}</span> | <span class="text-gold-400">PRV: ${r.b}</span></span></div>
+          <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="bar-fill h-full bg-crimson-500" style="width:${Math.round(r.a/max*100)}%"></div></div>
+          <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="bar-fill h-full bg-gold-500" style="width:${Math.round(r.b/max*100)}%"></div></div>
+        </div>
+      `).join('');
+    }
+    ['prv-new', 'prv-churn'].forEach(id => document.getElementById(id).addEventListener('input', calcPRV));
+
+    function calcEV() {
+      const cac = +document.getElementById('ev-cac').value, arr = +document.getElementById('ev-arr').value;
+      document.getElementById('ev-cac-v').textContent = '$' + cac;
+      document.getElementById('ev-arr-v').textContent = '$' + arr.toLocaleString('id-ID');
+      const ev = arr * 10;
+      document.getElementById('ev-out').textContent = '$' + ev.toLocaleString('id-ID');
+      document.getElementById('ev-roi').textContent = (ev / cac).toFixed(1) + 'x';
+    }
+    ['ev-cac', 'ev-arr'].forEach(id => document.getElementById(id).addEventListener('input', calcEV));
+
+    function calcVE() {
+      const d = +document.getElementById('ve-d').value, p = +document.getElementById('ve-p').value;
+      const t = +document.getElementById('ve-t').value, e = +document.getElementById('ve-e').value;
+      document.getElementById('ve-d-v').textContent = d;
+      document.getElementById('ve-p-v').textContent = p;
+      document.getElementById('ve-t-v').textContent = t;
+      document.getElementById('ve-e-v').textContent = e;
+      document.getElementById('ve-score').textContent = ((d * p) / (t * e)).toFixed(2);
+    }
+    ['ve-d', 've-p', 've-t', 've-e'].forEach(id => document.getElementById(id).addEventListener('input', calcVE));
+
+    function buildOffer() {
+      const w = document.getElementById('mg-who').value, r = document.getElementById('mg-res').value;
+      const t = document.getElementById('mg-time').value, g = document.getElementById('mg-gar').value;
+      document.getElementById('mg-out').textContent = `“Kami membantu ${w} mendapatkan ${r} dalam ${t}, dengan dukungan ${g} agar risikomu jauh lebih kecil.”`;
+    }
+
+    function calcBEP() {
+      const price = +document.getElementById('bep-price').value || 0;
+      const cost = +document.getElementById('bep-cost').value || 0;
+      const fixed = +document.getElementById('bep-fixed').value || 0;
+      const profit = Math.max(0, price - cost);
+      const unit = profit > 0 ? Math.ceil(fixed / profit) : 0;
+      document.getElementById('bep-profit').textContent = 'Rp ' + profit.toLocaleString('id-ID');
+      document.getElementById('bep-unit').textContent = unit.toLocaleString('id-ID') + ' pcs/bln';
+    }
+    ['bep-price', 'bep-cost', 'bep-fixed'].forEach(id => document.getElementById(id).addEventListener('input', calcBEP));
+
+    function calcUE() {
+      const cac = +document.getElementById('ue-cac').value || 1;
+      const ltv = +document.getElementById('ue-ltv').value || 0;
+      const ratio = (ltv / cac).toFixed(1);
+      document.getElementById('ue-ratio').textContent = `${ratio} : 1`;
+      const badge = document.getElementById('ue-badge');
+      badge.textContent = ratio >= 3 ? 'SEHAT (Siap Scale)' : ratio >= 1 ? 'WASPADA (Margin Tipis)' : 'BONCOS (Rugi!)';
+      badge.className = 'font-bold ' + (ratio >= 3 ? 'text-gold-400' : 'text-crimson-400');
+    }
+    ['ue-cac', 'ue-ltv'].forEach(id => document.getElementById(id).addEventListener('input', calcUE));
+
+    const scripts = {
+      warm: 'Halo [Nama]! Aku lagi bantu [Target] buat dapetin [Hasil] dalam [Waktu]. Kebetulan kepikiran kamu, boleh aku kirim detail singkatnya?',
+      objection: 'Paham banget [Nama]. Kalau dibandingkan dengan [Biaya Masalah / Waktu Terbuang], sebenarnya ini jauh lebih hemat. Bagian mana yang paling bikin kamu ragu?',
+      followup: 'Halo [Nama], mau cek kabar nih soal obrolan kita kemarin tentang [Produk/Jasa]. Apakah masih jadi prioritas bulan ini?',
+      upsell: 'Terima kasih sudah pesan [Produk A]! Supaya hasilnya makin cepat maksimal, banyak pelanggan juga sekalian tambah [Produk B] dengan harga khusus hari ini.'
+    };
+    function setScript(k, btn) {
+      document.getElementById('script-out').value = scripts[k] || scripts.warm;
+      if (btn) {
+        document.querySelectorAll('.scr-btn').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+    function copyText(id) {
+      try {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.select();
+        document.execCommand('copy');
+        const btn = document.querySelector(`button[onclick="copyText('${id}')"]`);
+        if (btn) {
+          const old = btn.textContent;
+          btn.textContent = '✓ Tersalin!';
+          setTimeout(() => { btn.textContent = old; }, 1500);
+        }
+      } catch (e) {}
+    }
+
+    function buildSummary() {
+      const offer = document.getElementById('mg-out').textContent || '-';
+      const profit = document.getElementById('bep-profit').textContent || '-';
+      const bep = document.getElementById('bep-unit').textContent || '-';
+      const ratio = document.getElementById('ue-ratio').textContent || '-';
+      const badge = document.getElementById('ue-badge').textContent || '-';
+      document.getElementById('biz-summary').value =
+        `=== RINGKASAN RENCANA BISNIS ===\n` +
+        `1. Penawaran (M-A-G-I-C): ${offer}\n` +
+        `2. Untung Bersih / Pcs: ${profit}\n` +
+        `3. Target BEP (Balik Modal): ${bep}\n` +
+        `4. Rasio LTV : CAC: ${ratio} (${badge})\n` +
+        `5. Checklist Aksi Selesai: ${chkSet.size} / ${chkItems.length}`;
+    }
+
+    // Kamus Mini (62 Istilah)
+    const kamus52 = [
+      ['PRV','Uang Awet / Ember Rapat','Uang & Valuasi','Bisnis yang pembelinya betah bertahan (≥90% per tahun) sehingga uang tidak bocor.'],
+      ['Churn','Tingkat Pembeli Kabur','Pertumbuhan','Persentase pembeli yang berhenti langganan. 5%/bulan ≈ 50% hilang setahun.'],
+      ['CAC','Biaya Cari 1 Pembeli','Uang & Valuasi','Modal iklan/promosi untuk mendapatkan 1 pembeli baru.'],
+      ['ARR','Pendapatan Tahunan Berulang','Uang & Valuasi','Total uang rutin pelanggan dalam 12 bulan penuh.'],
+      ['EBITDA','Untung Bersih Operasional','Uang & Valuasi','Sisa untung asli operasional sebelum pajak & bunga.'],
+      ['Enterprise Value','Harga Jual Bisnis','Uang & Valuasi','Nilai jual total perusahaan jika dibeli hari ini.'],
+      ['Constraint','Hambatan Utama','Mental & Strategi','Satu titik paling sempit yang menghambat laju bisnis.'],
+      ['Cost of Change','Biaya Ganti Aturan','Mental & Strategi','Kerugian ±20% hasil kerja setiap kali mengubah sistem.'],
+      ['Diminishing Returns','Hasil Makin Tipis','Pertumbuhan','Makin ditambah, tambahan hasil tidak sebesar di awal.'],
+      ['Optimizer vs Maximizer','Hemat vs Hasil Terbesar','Mental & Strategi','Hemat usaha kecil vs kejar output total terbesar.'],
+      ['Analysis Paralysis','Kebanyakan Mikir Jadi Diam','Mental & Strategi','Terlalu sibuk menghitung sampai lupa mulai.'],
+      ['Shiny Object Syndrome','Latah Ide Baru','Mental & Strategi','Gampang tergoda bisnis lain yang terlihat mengilap.'],
+      ['LTV','Total Uang Seumur Hidup Pembeli','Uang & Valuasi','Total belanja 1 pelanggan dari awal sampai berhenti.'],
+      ['Leverage','Daya Ungkit','Pertumbuhan','Alat/sistem/tim yang melipatgandakan hasil kerja.'],
+      ['Bootstrapping','Tumbuh Pakai Uang Sendiri','Uang & Valuasi','Ekspansi dari laba sendiri tanpa jual saham.'],
+      ['Valuation','Taksiran Harga Usaha','Uang & Valuasi','Perkiraan nilai pasar perusahaan (misal 10× ARR).'],
+      ['Equity','Saham / Kepemilikan','Uang & Valuasi','Porsi kepemilikan atas perusahaan.'],
+      ['Directional Data','Data Arah Sederhana','Pertumbuhan','Angka simpel yang cukup untuk menentukan langkah besok.'],
+      ['Receivables','Piutang (Uang Nyangkut)','Uang & Valuasi','Penjualan sudah terjadi tapi uang belum cair.'],
+      ['Low-Drag Model','Model Bisnis Minim Hambatan','Pertumbuhan','Bisnis ringan yang mudah diperbesar tanpa banyak drama.'],
+      ['Product-Market Fit','Produk Pas di Hati','Pertumbuhan','Produk benar-benar dicari dan dibeli berulang kali.'],
+      ['Return on Time','Untung per Jam','Uang & Valuasi','Nilai yang dihasilkan per 1 jam waktu kerja.'],
+      ['Opportunity Cost','Biaya Gagal Pilih','Mental & Strategi','Peluang lain yang dilepas saat memilih satu jalan.'],
+      ['Social Judgment','Takut Omongan Orang','Mental & Strategi','Cemas berlebihan memikirkan penilaian lingkungan.'],
+      ['Catastrophizing','Drama Kiamat Kecil','Mental & Strategi','Membayangkan 1 salah langkah langsung menghancurkan segalanya.'],
+      ['First Principles','Resep Paling Dasar','Mental & Strategi','Membongkar masalah sampai ke fakta paling simpel.'],
+      ['Avatar','Profil Pembeli Ideal','Pertumbuhan','Gambaran jelas siapa pelanggan paling cocok.'],
+      ['Delay Discounting','Malas Nunggu Hasil','Mental & Strategi','Memilih nyaman sekarang walau merugikan masa depan.'],
+      ['Mercenaries vs Missionaries','Bayaran vs Pejuang','Tim & Budaya','Kerja demi uang cepat vs peduli misi jangka panjang.'],
+      ['A-Players','Bintang Tim','Tim & Budaya','Orang paling jago, jujur, dan mandiri di tim.'],
+      ['Unknown Unknowns','Lubang Tak Terlihat','Mental & Strategi','Hal penting yang belum disadari bahwa kita belum tahu.'],
+      ['3D Framework','Resep Delegasi 3D','Tim & Budaya','Document (catat), Demonstrate (contohkan), Duplicate (temani).'],
+      ['SOP','Buku Resep Kerja','Tim & Budaya','Panduan langkah berurutan agar hasil selalu konsisten.'],
+      ['Unspoken Rules','Aturan Tak Tertulis','Tim & Budaya','Kebiasaan buruk yang dibiarkan sehingga dianggap boleh.'],
+      ['Sideline Coaching','Teguran Pelan-Pelan','Tim & Budaya','Mengingatkan tim secara empat mata, bukan di depan umum.'],
+      ['Binary vs Nuanced','Hitam-Putih vs Detail','Mental & Strategi','Mengecek bagian mana yang macet, bukan sekadar gagal/sukses.'],
+      ['CTR','Persen Orang Ngeklik','Pertumbuhan','Persentase orang yang mengklik iklan/tautan setelah melihat.'],
+      ['Bounce Rate','Kabur Sebelum Baca','Pertumbuhan','Persen pengunjung yang langsung menutup website.'],
+      ['Upside Sharing','Bagi Hasil Untung','Uang & Valuasi','Bonus porsi keuntungan/saham saat bisnis membesar.'],
+      ['10-Year Slog','Maraton 10 Tahun','Mental & Strategi','5 tahun cari arah pas, 5 tahun ngebut membesarkan.'],
+      ['NDA','Janji Rahasia','Mental & Strategi','Perjanjian hukum agar data penting tidak dibocorkan.'],
+      ['Nervous System Overload','Otak Kebanjiran','Tim & Budaya','Lelah mental karena semua keputusan masuk ke 1 kepala.'],
+      ['Flex Player','Pemain Serbabisa','Tim & Budaya','Pemimpin yang siap turun membantu divisi mana pun.'],
+      ['Innovator\'s Dilemma','Terlena Cara Lama','Mental & Strategi','Terlalu nyaman dengan cara lama sampai telat beradaptasi.'],
+      ['Prioritization','Seni Memilih','Mental & Strategi','Berani bilang "tidak" demi fokus pada 1 hal penting.'],
+      ['Models, Not Mentors','Contek Pola Tokoh','Mental & Strategi','Belajar dari cara berpikir tokoh tanpa harus diajari langsung.'],
+      ['Outreach','Nyapa Duluan','Pertumbuhan','Menghubungi calon pembeli/mitra secara proaktif.'],
+      ['Winner-Take-All','Juara Ambil Paling Banyak','Pertumbuhan','Pemain nomor 1 menyerap porsi keuntungan terbesar.'],
+      ['Unspoken Demands','Tuntutan Batin','Mental & Strategi','Beban pikiran "harus selalu sempurna" yang bikin cemas.'],
+      ['Output','Hasil Nyata','Pertumbuhan','Karya/produk/sistem yang benar-benar selesai.'],
+      ['SOP Delegasi','Checklist Anti-Lupa','Tim & Budaya','Catatan singkat agar tim tidak salah arah.'],
+      ['Feedback Loop','Cermin Progres','Pertumbuhan','Umpan balik cepat agar tahu bagian mana yang harus diperbaiki.'],
+      ['Grand Slam Offer','Penawaran Tak Tertolak','Penawaran & Leads','Penawaran yang nilainya terasa jauh lebih besar dari harganya.'],
+      ['Value Equation','Persamaan Nilai','Penawaran & Leads','Nilai = (Hasil Impian × Keyakinan) ÷ (Jeda Waktu × Usaha).'],
+      ['Lead Magnet','Pancingan Pembeli Gratis','Penawaran & Leads','Solusi kecil tuntas yang diberikan gratis untuk menarik calon pembeli.'],
+      ['Core Four','4 Cara Cari Leads','Penawaran & Leads','Warm Outreach, Konten Gratis, Cold Outreach, dan Paid Ads.'],
+      ['Rule of 100','Aturan 100 Aksi','Penawaran & Leads','Disiplin melakukan 100 aksi promosi per hari sebelum menyerah.'],
+      ['Scarcity','Kelangkaan Unit','Penawaran & Leads','Membatasi jumlah kuota atau stok agar orang segera memutuskan.'],
+      ['Urgency','Batas Waktu Promo','Penawaran & Leads','Membatasi waktu penawaran agar tidak ditunda-tunda pembeli.'],
+      ['Bonus Stack','Tumpukan Bonus','Penawaran & Leads','Menambah nilai lewat bonus pemecah masalah tanpa memotong harga.'],
+      ['Upsell','Tawaran Tambahan','Penawaran & Leads','Menawarkan versi lebih lengkap/besar tepat setelah pembeli setuju.'],
+      ['Downsell','Tawaran Lebih Ringan','Penawaran & Leads','Menawarkan opsi lebih terjangkau jika pembeli menolak harga penuh.'],
+    ];
+    let kCat = 'Semua', kQ = '';
+    function renderKamus() {
+      const q = kQ.trim().toLowerCase();
+      const filtered = kamus52.filter(([t, a, c, ex]) => (kCat === 'Semua' || c === kCat) && (!q || t.toLowerCase().includes(q) || a.toLowerCase().includes(q) || ex.toLowerCase().includes(q)));
+      document.getElementById('kamus-grid').innerHTML = filtered.map(([t, a, c, ex]) => `
+        <div class="lux-card rounded-2xl p-5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-display font-bold text-base text-gold-400">${t}</div>
+            <span class="font-mono text-[9px] px-2 py-0.5 rounded-full border hairline text-muted uppercase">${c}</span>
+          </div>
+          <div class="text-xs font-bold text-ivory/90">${a}</div>
+          <p class="text-xs text-muted leading-relaxed pt-1">${ex}</p>
+        </div>
+      `).join('');
+    }
+    document.getElementById('kamus-search').addEventListener('input', e => { kQ = e.target.value; renderKamus(); });
+    document.querySelectorAll('.cat-pill').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.cat-pill').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      kCat = b.dataset.cat;
+      renderKamus();
+    }));
+
+    // Boot
+    try {
+      updateTexts();
+      renderCases();
+      calcVL();
+      calcPRV();
+      calcEV();
+      calcVE();
+      buildOffer();
+      calcBEP();
+      calcUE();
+      setScript('warm');
+      renderChk();
+      renderQuiz();
+      buildSummary();
+      renderKamus();
+    } catch (e) {
+      console.error('Boot warning:', e);
+    }
+  </script>
+</body>
+</html>
